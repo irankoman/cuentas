@@ -28,6 +28,12 @@
     document.getElementById('app').addEventListener('load', function () { cargo = true; });
     setTimeout(function () { if (!cargo) document.getElementById('ayuda').style.display = 'block'; }, 12000);
     if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+    // La app (dentro del marco) pide recargar cuando hay una versión nueva: se recarga todo para traerla.
+    window.addEventListener('message', function (e) {
+      var o = String(e.origin || '');
+      var deGoogle = /\.googleusercontent\.com$/.test(o) || o === 'https://script.google.com';
+      if (deGoogle && e.data === 'cuentas:recargar') location.reload();
+    });
   </script>
 </body>
 </html>
